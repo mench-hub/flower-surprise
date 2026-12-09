@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Una sorpresa per te</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Schermata 1: Sfondo azzurro a cuoricini e tasto stile tovaglia -->
+  <main id="schermata-iniziale" class="schermo">
+    <button id="tasto-magico" class="tasto-tovaglia">
+      Cliccami
+    </button>
+  </main>
+
+  <!-- Schermata 2: Mazzo di fiori ASCII 3D + Dedica -->
+  <section id="schermata-sorpresa" class="schermo-sorpresa nascosto">
+    <pre id="bouquet-ascii" aria-label="Mazzo di fiori 3D"></pre>
+
+    <div class="pannello-dedica">
+      <p id="testo-dedica">Buon anniversario / Per te, che rendi ogni giorno speciale ❤️</p>
+      <button id="tasto-quiz" class="tasto-piccolo">Apri il mini-quiz 💌</button>
+    </div>
+  </section>
+
+<!-- Modal / Finestra popup del Quiz -->
+  <div id="quiz-modal" class="modal nascosto">
+    <div class="modal-content">
+      <button id="chiudi-quiz" class="chiudi-btn">&times;</button>
+      <div id="quiz-container">
+        <div class="quiz-header">
+          <span class="cuoricino-decoro">💌</span>
+          <h2>Il nostro mini quiz!</h2>
+          <p id="quiz-progresso">Domanda 1 di 3</p>
+        </div>
+        <div class="quiz-body">
+          <h3 id="quiz-domanda">Caricamento domanda...</h3>
+          <div id="quiz-opzioni" class="opzioni-lista">
+            <!-- I bottoni delle opzioni verranno inseriti da JavaScript -->
+          </div>
+        </div>
+        <div id="quiz-feedback" class="feedback nascosto">
+          <p id="feedback-testo"></p>
+          <button id="prossima-domanda" class="tasto-piccolo">Continua ✨</button>
+        </div>
+      </div>
+      
+      <!-- Schermata vittoria finale quiz -->
+      <div id="quiz-vittoria" class="nascosto">
+        <span class="emoji-vittoria">🎉💖</span>
+        <h2>100% Corretto! Sei la migliore!</h2>
+        <p class="testo-premio">
+          "Ogni momento con te è speciale. Grazie per tutte le risate, i viaggi e l'amore che condividiamo giorno dopo giorno. Sei il mio fiore preferito! 💕"
+        </p>
+        <button id="chiudi-vittoria" class="tasto-piccolo">Torna ai fiori 🌸</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

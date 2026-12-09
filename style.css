@@ -1,0 +1,262 @@
+/* Reset di base per evitare margini indesiderati su telefono */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none; /* Evita di selezionare il testo cliccando velocemente */
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  height: 100dvh; /* Altezza esatta dello schermo anche su browser mobile */
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  /* Sfondo azzurro con livrea di cuoricini blu scuro ripetuta */
+  background-color: #a8d8ff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='%231d4e89' fill-opacity='0.35' d='M30 43.5l-1.45-1.32C23.4 37.36 20 34.28 20 30.5 20 27.42 22.42 25 25.5 25c1.74 0 3.41.81 4.5 2.09C31.09 25.81 32.76 25 34.5 25 37.58 25 40 27.42 40 30.5c0 3.78-3.4 6.86-8.55 11.54L30 43.5z'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+.schermo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Stile del tasto rosa più grande con pizzo bianco rivolto verso l'interno */
+.tasto-tovaglia {
+  position: absolute;
+  padding: 34px 64px; /* Tasto più grande */
+  font-size: 2rem; /* Testo più grande */
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #d90429; /* Scritta rossa */
+  background-color: #ff8fab; /* Tasto rosa */
+  border: 6px solid #ffffff; /* Bordo esterno bianco pulito */
+  border-radius: 36px;
+  cursor: pointer;
+
+  /* Ombra morbida sullo sfondo azzurro */
+  box-shadow: 0 14px 30px rgba(29, 78, 137, 0.35);
+
+  transition: transform 0.15s ease, top 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Smerlature di pizzo bianco rivolte verso l'interno */
+.tasto-tovaglia::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  pointer-events: none;
+  
+  /* Disegna i semicerchi bianchi lungo tutti i 4 lati rivolti verso il centro */
+  background-image: 
+    radial-gradient(circle at 12px 0, #ffffff 8px, transparent 9px),
+    radial-gradient(circle at 12px 100%, #ffffff 8px, transparent 9px),
+    radial-gradient(circle at 0 12px, #ffffff 8px, transparent 9px),
+    radial-gradient(circle at 100% 12px, #ffffff 8px, transparent 9px);
+  background-size: 24px 100%, 24px 100%, 100% 24px, 100% 24px;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+}
+
+.tasto-tovaglia:active {
+  transform: scale(0.93);
+}
+/* --- SCHERMATA SORPRESA (BOUQUET ASCII 3D) --- */
+.nascosto {
+  display: none !important;
+}
+
+.schermo-sorpresa {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #080d1a 0%, #02040a 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  padding: 16px;
+  animation: dissolvenzaIn 0.8s ease forwards;
+}
+
+@keyframes dissolvenzaIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#bouquet-ascii {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: clamp(7px, 1.35vmin, 13px);
+  line-height: 1.02;
+  letter-spacing: 0.6px;
+  white-space: pre;
+  text-align: center;
+  margin: auto 0;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.28);
+}
+
+.pannello-dedica {
+  text-align: center;
+  color: #f8fafc;
+  max-width: 420px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+  margin-bottom: 12px;
+}
+
+#testo-dedica {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.tasto-piccolo {
+  background-color: #ff8fab;
+  color: #d90429;
+  font-weight: 700;
+  border: 2px solid #ffffff;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* --- MODAL QUIZ --- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(2, 4, 10, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.modal-content {
+  background: #111a2e;
+  border: 3px solid #ff8fab;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 24px;
+  position: relative;
+  text-align: center;
+  color: #f8fafc;
+  box-shadow: 0 15px 35px rgba(217, 4, 41, 0.3);
+  animation: compariQuiz 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes compariQuiz {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.chiudi-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.quiz-header h2 {
+  font-size: 1.45rem;
+  color: #ff8fab;
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+#quiz-progresso {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 16px;
+}
+
+#quiz-domanda {
+  font-size: 1.15rem;
+  line-height: 1.4;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+.opzioni-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.opzione-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 14px;
+  color: #f1f5f9;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.opzione-btn:hover {
+  background: rgba(255, 143, 171, 0.1);
+  border-color: #ff8fab;
+}
+
+.opzione-btn.esatta {
+  background: #15803d !important;
+  border-color: #22c55e !important;
+  color: #ffffff;
+}
+
+.opzione-btn.sbagliata {
+  background: #991b1b !important;
+  border-color: #ef4444 !important;
+  color: #ffffff;
+}
+
+.feedback {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 14px;
+}
+
+#feedback-testo {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.emoji-vittoria {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.testo-premio {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-style: italic;
+  margin: 18px 0 24px;
+  color: #ffe4e6;
+}
