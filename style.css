@@ -260,3 +260,23 @@ body {
   margin: 18px 0 24px;
   color: #ffe4e6;
 }
+
+/* Bottone piccolo che appare sopra il tasto grande dal 3° tap */
+.tasto-fiori-mini {
+  position: absolute;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #d90429;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 6px 16px rgba(29, 78, 137, 0.35);
+  transition: transform 0.15s ease, top 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tasto-fiori-mini:active {
+  transform: scale(0.92);
+}
