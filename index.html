@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Una sorpresa per te</title>
+  <title>A Marianna</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Schermata 1: Sfondo azzurro a cuoricini e tasto stile tovaglia -->
+<!-- Schermata 1: Sfondo azzurro a cuoricini e tasto stile tovaglia -->
   <main id="schermata-iniziale" class="schermo">
     <button id="tasto-magico" class="tasto-tovaglia">
       Cliccami
+    </button>
+    <button id="tasto-apri-fiori" class="tasto-fiori-mini nascosto">
+      Apri 🌸
     </button>
   </main>
 
@@ -20,7 +23,7 @@
     <pre id="bouquet-ascii" aria-label="Mazzo di fiori 3D"></pre>
 
     <div class="pannello-dedica">
-      <p id="testo-dedica">Buon anniversario / Per te, che rendi ogni giorno speciale ❤️</p>
+      <p id="testo-dedica">🎉🎉 Buon compleanno !!! 🎉🎉 <br>Vediamo se ti ricordi un po' di cose su di noi o sei già troppo vecchia!</p>
       <button id="tasto-quiz" class="tasto-piccolo">Apri il mini-quiz 💌</button>
     </div>
   </section>
@@ -32,7 +35,7 @@
       <div id="quiz-container">
         <div class="quiz-header">
           <span class="cuoricino-decoro">💌</span>
-          <h2>Il nostro mini quiz!</h2>
+          <h2>Quiz su ciò che abbiamo passato</h2>
           <p id="quiz-progresso">Domanda 1 di 3</p>
         </div>
         <div class="quiz-body">
@@ -49,10 +52,10 @@
       
       <!-- Schermata vittoria finale quiz -->
       <div id="quiz-vittoria" class="nascosto">
-        <span class="emoji-vittoria">🎉💖</span>
-        <h2>100% Corretto! Sei la migliore!</h2>
+        <span class="emoji-vittoria">🎉💗</span>
+        <h2>Completato!!</h2>
         <p class="testo-premio">
-          "Ogni momento con te è speciale. Grazie per tutte le risate, i viaggi e l'amore che condividiamo giorno dopo giorno. Sei il mio fiore preferito! 💕"
+          "Spero che i fiori ti piacciano... "
         </p>
         <button id="chiudi-vittoria" class="tasto-piccolo">Torna ai fiori 🌸</button>
       </div>
